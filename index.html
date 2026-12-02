@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- hardening -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZNZGXxFDvPdySawwUhUNgqWMOb+1SS4Z9EMK2kXCahE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nbj4JxiFBt0Yl/v5o3C34MnK90HZnQr9WY/dRpEGkBc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noai, noimageai">
 <!-- /hardening -->
@@ -134,6 +134,20 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 .card:hover .thumb img { scale: 1.035; }
 .thumb.pl img { object-position: center; opacity: 0; transition: opacity .7s ease, scale .5s ease; }
 .thumb.pl img.on { opacity: 1; }
+.feature { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); margin: 0 0 14px; }
+.feature .thumb { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
+.fpill { display: inline-block; margin-right: .55rem; font-size: 11.5px; font-weight: 700; color: #fff; background: var(--red); padding: .12rem .5rem; border-radius: 999px; }
+.feature .c-body { justify-content: center; gap: .55rem; padding: 1.5rem 1.7rem; }
+.feature .c-title { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+.feature .c-desc { font-size: 15.5px; max-width: 34rem; }
+.f-stats { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: .2rem; font-size: 13.5px; color: var(--soft); }
+.f-stats span { display: flex; align-items: baseline; gap: .35rem; white-space: nowrap; }
+.f-stats b { font-family: var(--serif); font-size: 1.6rem; font-weight: 450; line-height: 1; color: var(--ink); font-variant-numeric: lining-nums; }
+@media (max-width: 700px) {
+  .feature { grid-template-columns: minmax(0, 1fr); }
+  .feature .thumb { aspect-ratio: 16 / 9; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .feature .c-body { padding: .95rem 1rem 1rem; }
+}
 .thumb.uw img { object-position: center; opacity: 0; transition: opacity .5s ease, scale .5s ease; }
 .thumb.uw img.on { opacity: 1; }
 .c-body { display: flex; flex-direction: column; gap: .35rem; padding: .85rem .95rem .9rem; }
@@ -428,6 +442,16 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
           <button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3.5h10M2 7h10M2 10.5h10"/></svg>List</button>
         </div>
       </div>
+      <button class="card feature" type="button" data-p="wrapped" aria-haspopup="dialog">
+        <span class="thumb uw"><img class="on" src="assets/uw_00.webp" alt="" width="1100" height="619"><img src="assets/uw_01.webp" alt="" width="1100" height="619" loading="lazy"><img src="assets/uw_04.webp" alt="" width="1100" height="619" loading="lazy"><img src="assets/uw_10.webp" alt="" width="1100" height="619" loading="lazy"></span>
+        <span class="c-body">
+          <span class="c-top"><span class="kind"><span class="fpill">Featured</span>Data story</span><span class="pill green">Shipped</span></span>
+          <span class="c-title">Unemployment Wrapped</span>
+          <span class="c-desc">My 2026 job hunt told as an animated year in review, the way a music app wraps up your listening: seventeen cards on what I sent, when, to whom, and how rarely anyone wrote back.</span>
+          <span class="f-stats"><span><b>903</b>applications</span><span><b>13,750</b>minutes</span><span><b>1</b>very busy robot</span></span>
+          <span class="c-foot"><span class="tags"><span>Canvas</span><span>CSS motion</span><span>Claude agents</span></span><span class="metric"><b>Dec</b> 2026</span></span>
+        </span>
+      </button>
       <div class="kanban" id="kanban">
         <div class="col" data-col="progress">
           <div class="col-h"><i class="st half" aria-hidden="true"></i><span>In progress</span><span class="n">1</span></div>
@@ -444,22 +468,13 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
           </div>
         </div>
         <div class="col" data-col="shipped">
-          <div class="col-h"><i class="st full" aria-hidden="true"></i><span>Shipped</span><span class="n">4</span></div>
+          <div class="col-h"><i class="st full" aria-hidden="true"></i><span>Shipped</span><span class="n">3</span></div>
           <div class="cards">
-            <button class="card" type="button" data-p="wrapped" aria-haspopup="dialog">
-              <span class="fresh" aria-hidden="true">Just shipped</span>
-              <span class="thumb uw"><img class="on" src="assets/uw_00.webp" alt="" width="1100" height="619"><img src="assets/uw_01.webp" alt="" width="1100" height="619" loading="lazy"><img src="assets/uw_04.webp" alt="" width="1100" height="619" loading="lazy"><img src="assets/uw_10.webp" alt="" width="1100" height="619" loading="lazy"></span>
-              <span class="c-body">
-                <span class="c-top"><span class="kind">Data story</span><span class="pill green" data-status>Shipped</span></span>
-                <span class="c-title">Unemployment Wrapped</span>
-                <span class="c-desc">My 2026 job hunt as an animated year in review: 903 applications, a January sprint, and the robot I built to help.</span>
-                <span class="c-foot"><span class="tags"><span>Canvas</span><span>CSS motion</span><span>Claude agents</span></span><span class="metric"><b>Dec</b> 2026</span></span>
-              </span>
-            </button>
             <button class="card" type="button" data-p="flyway" aria-haspopup="dialog">
+              <span class="fresh" aria-hidden="true">Just shipped</span>
               <span class="thumb fl"><img src="assets/flyway_card.webp" alt="" width="1100" height="619"><canvas aria-hidden="true"></canvas></span>
               <span class="c-body">
-                <span class="c-top"><span class="kind">Migration atlas</span><span class="pill green">Shipped</span></span>
+                <span class="c-top"><span class="kind">Migration atlas</span><span class="pill green" data-status>Shipped</span></span>
                 <span class="c-title">The River Overhead</span>
                 <span class="c-desc">An illustrated atlas of bird migration through the Northeast, with a 3D globe, a radar model and watercolors painted in code.</span>
                 <span class="c-foot"><span class="tags"><span>Three.js</span><span>Python</span><span>OpenCV</span></span><span class="metric"><b>Oct</b> 2026</span></span>
@@ -1349,9 +1364,9 @@ const Kit = (() => {
 
   /* ---------- the move: a colleague's cursor ships the newest project ---------- */
   const ghost = $('#ghost');
-  const shipCard = $('.card[data-p="wrapped"]'), SHIP_NAME = 'Unemployment Wrapped';
+  const shipCard = flCard, SHIP_NAME = 'The River Overhead';
   let shipped = false;
-  const FRESH_UNTIL = Date.parse('2027-01-15');
+  const FRESH_UNTIL = Date.parse('2026-12-15');
   function markShipped(flash) {
     const pill = shipCard.querySelector('[data-status]');
     pill.className = 'pill green' + (flash ? ' flash' : ''); pill.textContent = 'Shipped';
