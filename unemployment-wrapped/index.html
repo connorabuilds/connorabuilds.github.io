@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- hardening -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pUgK2J9iA+oIIChqaug9LVPvsdPVx3LmwKPm8LQS27o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pyLwZh9QryibaHqUEhhvdwPWJkoaXDXJiIe/tx0CPwY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noai, noimageai">
 <!-- /hardening -->
@@ -96,6 +96,8 @@ button{font:inherit;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .more{position:fixed;z-index:19;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 62px);transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:3px 10px 3px 6px;border-radius:999px;background:rgba(11,9,24,.82);color:#fff;font:600 12px/1 Inter;pointer-events:none;opacity:0;transition:opacity .25s}
 .more.show{opacity:1}
+/* overflowing card: fade text out above the controls until it is scrolled to the end */
+.in.fade{-webkit-mask-image:linear-gradient(#000 calc(100% - var(--pb) - 48px),transparent calc(100% - var(--pb) + 6px));mask-image:linear-gradient(#000 calc(100% - var(--pb) - 48px),transparent calc(100% - var(--pb) + 6px))}
 .more svg{animation:nudge 1.4s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(3px)}}
 .nojs{position:fixed;z-index:30;left:12px;right:12px;bottom:12px;margin:0;padding:10px 14px;border-radius:14px;background:var(--night);color:#fff;font-size:14px;text-align:center}
@@ -954,15 +956,17 @@ function settle() {
 }
 deck.addEventListener('scrollend', settle);
 
-function go(i) {
+function go(i, jump) {
   i = Math.max(0, Math.min(LAST, i));
   clearTimeout(pendT);
   nav = true;
-  clearTimeout(navT); navT = setTimeout(settle, 1200);
-  deck.scrollTo({left: i * deck.clientWidth, behavior: reduce ? 'auto' : 'smooth'});
+  const instant = reduce || jump;
+  /* long smooth scrolls take longer, so the fallback waits longer */
+  clearTimeout(navT); navT = setTimeout(settle, instant ? 120 : Math.min(2600, 900 + 110 * Math.abs(i - Math.max(cur, 0))));
+  deck.scrollTo({left: i * deck.clientWidth, behavior: instant ? 'auto' : 'smooth'});
   const same = i === cur;
   setCur(i);
-  if (same || reduce) enter(i);
+  if (same || instant) enter(i);
 }
 
 const io = new IntersectionObserver(es => {
@@ -987,6 +991,7 @@ function tick(now) {
     const atEnd = inn.scrollTop + inn.clientHeight >= inn.scrollHeight - 28;
     const hint = over && !atEnd;
     if (hint !== moreOn) { moreOn = hint; more.classList.toggle('show', hint); }
+    if (inn.classList.contains('fade') !== hint) inn.classList.toggle('fade', hint);
     if (over !== inn.hasAttribute('tabindex')) { if (over) inn.setAttribute('tabindex', '0'); else inn.removeAttribute('tabindex'); }
     const engaged = held || s.querySelector('button:hover,a:hover,button:focus-visible,a:focus-visible');
     if (!paused && !engaged && s.classList.contains('on')) {
@@ -1062,9 +1067,9 @@ $('#copy').addEventListener('click', async e => {
   setTimeout(() => { b.textContent = 'Copy my Wrapped'; }, 2200);
 });
 $('#replay').addEventListener('click', () => {
-  $('#gift').classList.remove('opened'); paused = false; setPP(); go(0);
+  $('#gift').classList.remove('opened'); paused = false; setPP(); go(0, true);
   clearTimeout(pendT);
-  pendT = setTimeout(() => { if (cur === 0) go(1); }, 1200);
+  pendT = setTimeout(() => { if (cur === 0) $('#start').click(); }, reduce ? 0 : 900);
 });
 
 setCur(0); enter(0);
